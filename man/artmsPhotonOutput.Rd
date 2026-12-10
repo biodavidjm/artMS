@@ -7,7 +7,8 @@
 artmsPhotonOutput(inputFile, output_dir = ".", verbose = TRUE)
 }
 \arguments{
-\item{inputFile}{(char) the \code{imputedL2fcExtended.txt} file name and location}
+\item{inputFile}{(char) the \code{imputedL2fcExtended.txt} file name and location
+(or a data.frame with the same columns)}
 
 \item{output_dir}{(char) Name of the folder to output results
 (Default: current. Recommended: "photon_input_files" or similar)}
@@ -24,9 +25,19 @@ the \href{https://github.com/jdrudolph/photon}{PHOTON} input file.
 Please, notice that the only species suported by PHOTON is humans.
 }
 \examples{
-\dontrun{
-artmsPhotonOutput(inputFile)
-}
+# A toy table with the columns used by this function (normally the
+# imputedL2fcExtended.txt file from artmsAnalysisQuantifications())
+results <- data.frame(Gene = c("AKT1", "MAPK1", "TP53"),
+                      EntrezID = c(207, 5594, 7157),
+                      PTMaa = c("S", "T", "S"),
+                      PTMsite = c(473, 185, 15),
+                      iLog2FC = c(1.5, -2.1, 0.8),
+                      iPvalue = c(0.001, 0.01, 0.2),
+                      Comparison = "treated-control")
+
+# Writes one PHOTON file per comparison (only sites with iPvalue < 0.05)
+artmsPhotonOutput(inputFile = results, output_dir = tempdir())
+read.csv(file.path(tempdir(), "photon.treated-control.csv"))
 }
 \keyword{files}
 \keyword{generate,}

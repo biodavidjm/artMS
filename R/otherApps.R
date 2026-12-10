@@ -58,14 +58,26 @@ artmsPhosfateOutput <- function(inputFile,
 #' the [PHOTON](https://github.com/jdrudolph/photon) input file.
 #' Please, notice that the only species suported by PHOTON is humans.
 #' @param inputFile (char) the `imputedL2fcExtended.txt` file name and location
-#' @param output_dir (char) Name of the folder to output results 
+#' (or a data.frame with the same columns)
+#' @param output_dir (char) Name of the folder to output results
 #' (Default: current. Recommended: "photon_input_files" or similar)
 #' @param verbose (logical) `TRUE` (default) to show function messages
 #' @return Multiple output files (inputs of phosfate)
 #' @keywords generate, outputs, files
-#' @examples \dontrun{
-#' artmsPhotonOutput(inputFile)
-#' }
+#' @examples
+#' # A toy table with the columns used by this function (normally the
+#' # imputedL2fcExtended.txt file from artmsAnalysisQuantifications())
+#' results <- data.frame(Gene = c("AKT1", "MAPK1", "TP53"),
+#'                       EntrezID = c(207, 5594, 7157),
+#'                       PTMaa = c("S", "T", "S"),
+#'                       PTMsite = c(473, 185, 15),
+#'                       iLog2FC = c(1.5, -2.1, 0.8),
+#'                       iPvalue = c(0.001, 0.01, 0.2),
+#'                       Comparison = "treated-control")
+#'
+#' # Writes one PHOTON file per comparison (only sites with iPvalue < 0.05)
+#' artmsPhotonOutput(inputFile = results, output_dir = tempdir())
+#' read.csv(file.path(tempdir(), "photon.treated-control.csv"))
 #' @export
 artmsPhotonOutput <- function(inputFile,
                               output_dir = ".",

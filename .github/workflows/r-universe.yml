@@ -1,0 +1,18 @@
+# Run the same build and checks as the Bioconductor R-universe
+# (https://bioc.r-universe.dev/artMS), without publishing anything:
+# R CMD check on Linux, macOS and Windows, and BiocCheck (a BiocCheck ERROR
+# fails the job). Recommended by Bioconductor:
+# https://docs.r-universe.dev/bioconductor/#testing-the-build-in-your-own-ci
+name: Test R-universe
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    name: R-universe testing
+    uses: r-universe-org/workflows/.github/workflows/build.yml@v3
+    with:
+      universe: bioc
+      organization: bioconductor # for BiocCheck checks

@@ -347,10 +347,19 @@ artmsMergeEvidenceAndKeys <- function(x,
 #' @param verbose (logical) `TRUE` (default) shows function messages
 #' @return (data.frame) with SILAC data processed for MSstats (and output file)
 #' @keywords convert, silac, evidence
-#' @examples \dontrun{
-#' evidence2silac <- artmsSILACtoLong(evidence_file = "silac.evicence.txt",
-#'                                    output = "silac-evidence.txt")
-#' }
+#' @examples
+#' # A toy SILAC evidence file with the light (L) and heavy (H) intensities
+#' silac <- data.frame(Proteins = c("P31749", "P28482"),
+#'                     Raw.file = c("run1", "run1"),
+#'                     Intensity = c(3000, 5000),
+#'                     Intensity.L = c(1000, 2000),
+#'                     Intensity.H = c(2000, 3000))
+#' silac_file <- tempfile(fileext = ".txt")
+#' write.table(silac, silac_file, sep = "\t", quote = FALSE, row.names = FALSE)
+#'
+#' # Convert to the long format: one row per peptide and label (L or H)
+#' evidence2silac <- artmsSILACtoLong(evidence_file = silac_file)
+#' evidence2silac
 #' @export
 artmsSILACtoLong <- function(evidence_file, 
                              output = NULL,
