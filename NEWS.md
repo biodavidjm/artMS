@@ -1,3 +1,8 @@
+# artMS 1.33.4 (2026-12-10)
+
+- New GitHub Actions workflow (`.github/workflows/r-universe.yml`) that runs the same build and checks as the Bioconductor R-universe (R CMD check on Linux, macOS and Windows, plus BiocCheck), as recommended by Bioconductor
+- Runnable examples for `artmsSILACtoLong()` and `artmsPhotonOutput()`, so that more than 80% of the help pages of exported functions have runnable examples (BiocCheck requirement)
+
 # artMS 1.33.3 (2026-11-25)
 
 - Fix the vignette link to the changelog (it pointed to the old `NEWS` file)

@@ -1,8 +1,8 @@
 Package: artMS
 Type: Package
 Title: Analytical R tools for Mass Spectrometry
-Version: 1.33.3
-Date: 2026-11-25
+Version: 1.33.4
+Date: 2026-12-10
 Authors@R: c(person("David", "Jimenez-Morales", role = c("aut","cre"),
                      email = "biodavidjm@gmail.com",
                      comment = c(ORCID = "0000-0003-4356-6461")),
@@ -85,4 +85,4 @@ biocViews: Proteomics,
 NeedsCompilation: no
 VignetteBuilder: knitr
 Roxygen: list(markdown = TRUE)
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
