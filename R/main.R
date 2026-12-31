@@ -1,5 +1,5 @@
 #' @rawNamespace import(AnnotationDbi, except = c(head))
-#' @import bit64
+#' @importFrom bit64 as.integer64
 #' @import circlize
 #' @importFrom cluster pam
 #' @importFrom corrplot corrplot
